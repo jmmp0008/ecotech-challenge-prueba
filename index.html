@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es" id="exe-index">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="eXeLearning v4.0.6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exe-pass-score" content="5">
+<link rel="license" type="text/html" href="https://creativecommons.org/licenses/by-sa/4.0/">
+<title>EcoTech Challenge - Prueba de viabilidad</title>
+<link rel="icon" type="image/x-icon" href="libs/favicon.ico">
+<script>document.querySelector("html").classList.add("js");</script><script src="libs/jquery/jquery.min.js"> </script><script src="libs/common_i18n.js"> </script><script src="libs/common.js"> </script><script src="libs/exe_export.js"> </script><script src="libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="libs/bootstrap/bootstrap.min.css">
+<script src="idevices/text/text.js"></script><link rel="stylesheet" href="idevices/text/text.css">
+<link rel="stylesheet" href="content/css/base.css"><script src="theme/style.js"> </script><link rel="stylesheet" href="theme/style.css">
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const marcador = [...document.querySelectorAll("p")]
+        .find(p => p.textContent.trim() === "ECOTECH_PRUEBA");
+
+    if (!marcador) return;
+
+    const simulador = document.createElement("div");
+
+    simulador.innerHTML = `
+        <fieldset>
+            <legend>Selecciona las actuaciones</legend>
+            <p><label><input type="checkbox" value="130">
+            Actualizar dos portátiles (130 €)</label></p>
+            <p><label><input type="checkbox" value="60">
+            Acondicionar dos ordenadores (60 €)</label></p>
+            <h3>Presupuesto restante</h3>
+            <p aria-live="polite" id="saldo-ecotech">330 €</p>
+            <button type="button" id="reiniciar-ecotech">
+                Reiniciar decisiones
+            </button>
+        </fieldset>
+    `;
+
+    marcador.replaceWith(simulador);
+
+    const casillas = simulador.querySelectorAll("input");
+
+    const clave = "ecotech-prueba-decisiones";
+
+    let guardadas = [];
+
+    try {
+        guardadas = JSON.parse(
+            sessionStorage.getItem(clave) || "[]"
+        );
+    } catch (error) {
+        guardadas = [];
+    }
+
+    casillas.forEach(c => {
+        c.checked = guardadas.includes(c.value);
+    });
+
+    function actualizar() {
+        let gasto = 0;
+        const seleccionadas = [];
+
+        casillas.forEach(c => {
+            if (c.checked) {
+                gasto += Number(c.value);
+                seleccionadas.push(c.value);
+            }
+        });
+
+        simulador.querySelector("#saldo-ecotech")
+            .textContent = (330 - gasto) + " €";
+
+        try {
+            sessionStorage.setItem(
+                clave,
+                JSON.stringify(seleccionadas)
+            );
+        } catch (error) {
+            console.warn("No se pudieron guardar las decisiones.");
+        }
+    }
+
+    simulador.addEventListener("change", actualizar);
+
+    simulador.querySelector("#reiniciar-ecotech")
+        .addEventListener("click", function () {
+            casillas.forEach(c => c.checked = false);
+            actualizar();
+        });
+
+    actualizar();
+});
+</script>
+
+</head>
+<body class="exe-export exe-web-site">
+<script>document.body.className+=" js"</script>
+<div class="exe-content exe-export pre-js siteNav-hidden"><a href="#13eed7a8-1936-4fed-966a-6d39f4d06f39" id="skipNav">Skip to content</a> <nav id="siteNav">
+<ul>
+<li class="active"> <a href="index.html" class="active main-node no-ch">Simulador</a>
+</li>
+<li> <a href="html/consumo-responsable.html" class="no-ch">Consumo responsable</a>
+</li>
+</ul>
+</nav><main id="13eed7a8-1936-4fed-966a-6d39f4d06f39" class="page"> 
+<header class="main-header">
+<div class="package-header"><p class="package-title">EcoTech Challenge - Prueba de viabilidad</p></div>
+<div class="page-header"><h1 class="page-title">Simulador</h1></div>
+</header><div id="page-content-13eed7a8-1936-4fed-966a-6d39f4d06f39" class="page-content">
+<article id="block-mxcg2dy4-7j8lrh2ha" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">Texto</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-1796598006554-nw5qygelm" class="idevice_node text" data-idevice-path="idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-1796598006554-nw5qygelm&quot;}">
+<div class="exe-text-template">
+    <p>¿Cuántas vidas extra podríamos dar con 330 euros de presupuesto?</p>
+<p>ECOTECH_PRUEBA</p>
+</div>
+</div>
+</div>
+</article>
+</div></main><div class="nav-buttons">
+<span class="nav-button nav-button-left" aria-hidden="true"><span>Anterior</span></span>
+<a href="html/consumo-responsable.html" title="Siguiente" class="nav-button nav-button-right"><span>Siguiente</span></a>
+</div>
+<footer id="siteFooter"><div id="siteFooterContent"> <div id="packageLicense" class="cc cc-by-sa"> <p> <span class="license-label">Licencia: </span><a href="https://creativecommons.org/licenses/by-sa/4.0/" class="license">Creative Commons: Reconocimiento - compartir igual 4.0</a></p>
+</div>
+</div></footer>
+</div>
+<p id="made-with-eXe"> <a href="https://exelearning.net/" target="_blank" rel="noopener"> <span>Creado con eXeLearning <span>(Ventana nueva)</span></span></a></p>
+</body>
+</html>
